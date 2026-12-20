@@ -1,0 +1,14 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+  persistCredentials: true
+
+- script: |
+    git remote add github https://github.com/inishisingh/terraform-modules
+    git push github HEAD:main
+  displayName: 'Push code to GitHub'
